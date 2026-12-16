@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaveEye integration — spec and plan</title>
+<style>
+  :root { --kalk:#EEF0EC; --vlak:#fff; --steen:#E3E6E1; --lijn:#D6DAD4; --ant:#2E3338; --grijs:#6B7177; --eik:#B9875A; --leisteen:#5B7A8C; }
+  body { margin:0; background:var(--kalk); color:var(--ant); font:15px/1.55 system-ui, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; } h2 { font-size: 20px; margin: 32px 0 10px; }
+  .sub { color: var(--grijs); margin: 0 0 24px; }
+  .card { background: var(--vlak); border-radius: 18px; padding: 18px 22px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--lijn); vertical-align: top; }
+  th { color: var(--grijs); font-weight: 600; }
+  code { background: var(--steen); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+  svg { width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>SaveEye for Home Assistant</h1>
+<p class="sub">Custom integration <code>saveeye</code> · repo cyrilknops/saveeye · spec and plan · 2026-12-16</p>
+
+<h2>1. Goal</h2>
+<div class="card">
+  <p>Read the SaveEye energy meter module locally, without YAML, and give Home Assistant clean sensors for the Energy dashboard: grid import and export (power and energy), per phase, voltage and current.</p>
+  <p>Answers that set the scope: own public repo (HACS) · MQTT is set up by the owner in the SaveEye app · useful sensor set · Energy dashboard, a card on Thuis and an Energie page (those two are in thuis-zutendaal).</p>
+</div>
+
+<h2>2. Data flow</h2>
+<svg viewBox="0 0 900 170" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" font-size="13">
+  <rect x="0" y="0" width="900" height="170" rx="18" fill="#fff"/>
+  <g fill="#E3E6E1" stroke="#D6DAD4"><rect x="20" y="50" width="150" height="64" rx="12"/><rect x="230" y="50" width="160" height="64" rx="12"/><rect x="450" y="50" width="190" height="64" rx="12"/></g>
+  <rect x="700" y="50" width="180" height="64" rx="12" fill="#B9875A"/>
+  <g text-anchor="middle" font-weight="700" fill="#2E3338"><text x="95" y="78">Digital meter</text><text x="310" y="78">SaveEye</text><text x="545" y="78">Mosquitto (HA add-on)</text></g>
+  <text x="790" y="78" text-anchor="middle" font-weight="700" fill="#fff">saveeye integration</text>
+  <g text-anchor="middle" fill="#6B7177" font-size="11.5"><text x="95" y="98">P1 / optical port</text><text x="310" y="98">Wi-Fi, MQTT client</text><text x="545" y="98">topic saveeye/telemetry</text></g>
+  <text x="790" y="98" text-anchor="middle" fill="#fff" font-size="11.5">JSON → sensors</text>
+  <g stroke="#B9875A" stroke-width="2" fill="none"><path d="M170 82 H230"/><path d="M390 82 H450"/><path d="M640 82 H700"/></g>
+  <text x="20" y="150" fill="#6B7177" font-size="11.5">HA finds the SaveEye by itself: the integration listens for MQTT discovery on saveeye/telemetry and offers it under Integraties.</text>
+</svg>
+
+<h2>3. Behaviour</h2>
+<div class="card"><ul>
+  <li><b>Discovery:</b> <code>manifest.json</code> lists the MQTT topic <code>saveeye/telemetry</code>. The first message starts a config flow; the device serial number is the unique id. Manual setup: give the topic.</li>
+  <li><b>Sensors appear when the meter sends them:</b> a one-phase meter gets no L2/L3 sensors. New fields later add sensors without a restart.</li>
+  <li><b>Units:</b> energy in Wh with kWh as display unit; current in mA with A as display unit; one device "SaveEye" with meter type and serial numbers.</li>
+  <li><b>Availability:</b> no message for 5 minutes → sensors unavailable.</li>
+  <li><b>Extra sensor:</b> "Net power" = consumption − production (W), for the dashboard.</li>
+  <li><b>Old firmware:</b> the flat fields <code>currentConsumptionWatt</code> and <code>totalConsumptionWh</code> map to the same sensors.</li>
+</ul></div>
+
+<h2>4. Sensor set</h2>
+<div class="card"><table>
+  <tr><th>Sensor</th><th>JSON path</th><th>Unit</th><th>On by default</th></tr>
+  <tr><td>Consumption (power), total / L1–L3</td><td>activeActualConsumption.*</td><td>W</td><td>yes</td></tr>
+  <tr><td>Production (power), total / L1–L3</td><td>activeActualProduction.*</td><td>W</td><td>yes</td></tr>
+  <tr><td>Net power</td><td>computed</td><td>W</td><td>yes</td></tr>
+  <tr><td>Energy imported, total</td><td>activeTotalConsumption.total</td><td>Wh</td><td>yes</td></tr>
+  <tr><td>Energy exported, total</td><td>activeTotalProduction.total</td><td>Wh</td><td>yes</td></tr>
+  <tr><td>Energy imported / exported per phase</td><td>activeTotal*.L1–L3</td><td>Wh</td><td>no</td></tr>
+  <tr><td>Voltage L1–L3</td><td>rmsVoltage.*</td><td>V</td><td>yes</td></tr>
+  <tr><td>Current L1–L3</td><td>rmsCurrent.*</td><td>mA → A</td><td>yes</td></tr>
+  <tr><td>Wi-Fi signal</td><td>wifiRssi</td><td>dBm</td><td>yes (diagnostic)</td></tr>
+  <tr><td>Reactive power / energy, power factor</td><td>reactive*, powerFactor.*</td><td>var, Wh, %</td><td>no</td></tr>
+  <tr><td>Meter type, meter serial</td><td>meterType, meterSerialNumber</td><td>—</td><td>device info + diagnostic</td></tr>
+</table></div>
+
+<h2>5. Plan</h2>
+<div class="card"><ol>
+  <li>Repo <code>cyrilknops/saveeye</code>: <code>custom_components/saveeye</code>, <code>hacs.json</code>, README, MIT licence.</li>
+  <li><code>parser.py</code> (no HA import): sensor descriptions and the JSON → value step, with tests.</li>
+  <li><code>config_flow.py</code> (MQTT discovery + manual topic), <code>sensor.py</code> (MQTT subscribe, dynamic entities), translations nl/en.</li>
+  <li>Install on Zutendaal. When data comes: Energy dashboard grid import/export.</li>
+  <li>thuis-zutendaal: Energie card on Thuis and an Energie page.</li>
+  <li>PRs when the repos exist.</li>
+</ol></div>
+</main>
+</body>
+</html>
