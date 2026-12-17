@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "SaveEye {serial}",
+    "step": {
+      "confirm": {
+        "title": "SaveEye gevonden",
+        "description": "Een SaveEye ({serial}) stuurt gegevens op MQTT-topic `{topic}`. Toevoegen?"
+      },
+      "user": {
+        "title": "SaveEye",
+        "description": "Zet eerst MQTT aan in de SaveEye-app (broker = deze Home Assistant, poort 1883). Geef het topic waarop de SaveEye stuurt.",
+        "data": {
+          "topic": "MQTT-topic"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Deze SaveEye is al toegevoegd.",
+      "invalid_discovery_info": "Het MQTT-bericht is geen SaveEye-bericht."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_l1": {
+        "name": "Stroom L1"
+      },
+      "current_l2": {
+        "name": "Stroom L2"
+      },
+      "current_l3": {
+        "name": "Stroom L3"
+      },
+      "energy_export": {
+        "name": "Energie teruggeleverd"
+      },
+      "energy_export_l1": {
+        "name": "Energie teruggeleverd L1"
+      },
+      "energy_export_l2": {
+        "name": "Energie teruggeleverd L2"
+      },
+      "energy_export_l3": {
+        "name": "Energie teruggeleverd L3"
+      },
+      "energy_import": {
+        "name": "Energie afgenomen"
+      },
+      "energy_import_l1": {
+        "name": "Energie afgenomen L1"
+      },
+      "energy_import_l2": {
+        "name": "Energie afgenomen L2"
+      },
+      "energy_import_l3": {
+        "name": "Energie afgenomen L3"
+      },
+      "meter_serial": {
+        "name": "Meterserienummer"
+      },
+      "meter_type": {
+        "name": "Metertype"
+      },
+      "power_export": {
+        "name": "Teruglevering"
+      },
+      "power_export_l1": {
+        "name": "Teruglevering L1"
+      },
+      "power_export_l2": {
+        "name": "Teruglevering L2"
+      },
+      "power_export_l3": {
+        "name": "Teruglevering L3"
+      },
+      "power_factor": {
+        "name": "Arbeidsfactor"
+      },
+      "power_factor_l1": {
+        "name": "Arbeidsfactor L1"
+      },
+      "power_factor_l2": {
+        "name": "Arbeidsfactor L2"
+      },
+      "power_factor_l3": {
+        "name": "Arbeidsfactor L3"
+      },
+      "power_import": {
+        "name": "Verbruik"
+      },
+      "power_import_l1": {
+        "name": "Verbruik L1"
+      },
+      "power_import_l2": {
+        "name": "Verbruik L2"
+      },
+      "power_import_l3": {
+        "name": "Verbruik L3"
+      },
+      "power_net": {
+        "name": "Netto vermogen"
+      },
+      "reactive_energy_export": {
+        "name": "Blindenergie teruglevering"
+      },
+      "reactive_energy_export_l1": {
+        "name": "Blindenergie teruglevering L1"
+      },
+      "reactive_energy_export_l2": {
+        "name": "Blindenergie teruglevering L2"
+      },
+      "reactive_energy_export_l3": {
+        "name": "Blindenergie teruglevering L3"
+      },
+      "reactive_energy_import": {
+        "name": "Blindenergie afname"
+      },
+      "reactive_energy_import_l1": {
+        "name": "Blindenergie afname L1"
+      },
+      "reactive_energy_import_l2": {
+        "name": "Blindenergie afname L2"
+      },
+      "reactive_energy_import_l3": {
+        "name": "Blindenergie afname L3"
+      },
+      "reactive_power_export": {
+        "name": "Blindvermogen teruglevering"
+      },
+      "reactive_power_export_l1": {
+        "name": "Blindvermogen teruglevering L1"
+      },
+      "reactive_power_export_l2": {
+        "name": "Blindvermogen teruglevering L2"
+      },
+      "reactive_power_export_l3": {
+        "name": "Blindvermogen teruglevering L3"
+      },
+      "reactive_power_import": {
+        "name": "Blindvermogen afname"
+      },
+      "reactive_power_import_l1": {
+        "name": "Blindvermogen afname L1"
+      },
+      "reactive_power_import_l2": {
+        "name": "Blindvermogen afname L2"
+      },
+      "reactive_power_import_l3": {
+        "name": "Blindvermogen afname L3"
+      },
+      "voltage_l1": {
+        "name": "Spanning L1"
+      },
+      "voltage_l2": {
+        "name": "Spanning L2"
+      },
+      "voltage_l3": {
+        "name": "Spanning L3"
+      },
+      "wifi_rssi": {
+        "name": "Wifi-signaal"
+      }
+    }
+  }
+}

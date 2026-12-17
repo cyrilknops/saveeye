@@ -1,0 +1,164 @@
+{
+  "config": {
+    "flow_title": "SaveEye {serial}",
+    "step": {
+      "confirm": {
+        "title": "SaveEye found",
+        "description": "A SaveEye ({serial}) sends data on MQTT topic `{topic}`. Add it?"
+      },
+      "user": {
+        "title": "SaveEye",
+        "description": "Turn on MQTT in the SaveEye app first (broker = this Home Assistant, port 1883). Give the topic the SaveEye sends to.",
+        "data": {
+          "topic": "MQTT topic"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This SaveEye is already added.",
+      "invalid_discovery_info": "The MQTT message is not a SaveEye message."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current_l1": {
+        "name": "Current L1"
+      },
+      "current_l2": {
+        "name": "Current L2"
+      },
+      "current_l3": {
+        "name": "Current L3"
+      },
+      "energy_export": {
+        "name": "Energy export"
+      },
+      "energy_export_l1": {
+        "name": "Energy export L1"
+      },
+      "energy_export_l2": {
+        "name": "Energy export L2"
+      },
+      "energy_export_l3": {
+        "name": "Energy export L3"
+      },
+      "energy_import": {
+        "name": "Energy import"
+      },
+      "energy_import_l1": {
+        "name": "Energy import L1"
+      },
+      "energy_import_l2": {
+        "name": "Energy import L2"
+      },
+      "energy_import_l3": {
+        "name": "Energy import L3"
+      },
+      "meter_serial": {
+        "name": "Meter serial number"
+      },
+      "meter_type": {
+        "name": "Meter type"
+      },
+      "power_export": {
+        "name": "Power export"
+      },
+      "power_export_l1": {
+        "name": "Power export L1"
+      },
+      "power_export_l2": {
+        "name": "Power export L2"
+      },
+      "power_export_l3": {
+        "name": "Power export L3"
+      },
+      "power_factor": {
+        "name": "Power factor"
+      },
+      "power_factor_l1": {
+        "name": "Power factor L1"
+      },
+      "power_factor_l2": {
+        "name": "Power factor L2"
+      },
+      "power_factor_l3": {
+        "name": "Power factor L3"
+      },
+      "power_import": {
+        "name": "Power import"
+      },
+      "power_import_l1": {
+        "name": "Power import L1"
+      },
+      "power_import_l2": {
+        "name": "Power import L2"
+      },
+      "power_import_l3": {
+        "name": "Power import L3"
+      },
+      "power_net": {
+        "name": "Net power"
+      },
+      "reactive_energy_export": {
+        "name": "Reactive energy export"
+      },
+      "reactive_energy_export_l1": {
+        "name": "Reactive energy export L1"
+      },
+      "reactive_energy_export_l2": {
+        "name": "Reactive energy export L2"
+      },
+      "reactive_energy_export_l3": {
+        "name": "Reactive energy export L3"
+      },
+      "reactive_energy_import": {
+        "name": "Reactive energy import"
+      },
+      "reactive_energy_import_l1": {
+        "name": "Reactive energy import L1"
+      },
+      "reactive_energy_import_l2": {
+        "name": "Reactive energy import L2"
+      },
+      "reactive_energy_import_l3": {
+        "name": "Reactive energy import L3"
+      },
+      "reactive_power_export": {
+        "name": "Reactive power export"
+      },
+      "reactive_power_export_l1": {
+        "name": "Reactive power export L1"
+      },
+      "reactive_power_export_l2": {
+        "name": "Reactive power export L2"
+      },
+      "reactive_power_export_l3": {
+        "name": "Reactive power export L3"
+      },
+      "reactive_power_import": {
+        "name": "Reactive power import"
+      },
+      "reactive_power_import_l1": {
+        "name": "Reactive power import L1"
+      },
+      "reactive_power_import_l2": {
+        "name": "Reactive power import L2"
+      },
+      "reactive_power_import_l3": {
+        "name": "Reactive power import L3"
+      },
+      "voltage_l1": {
+        "name": "Voltage L1"
+      },
+      "voltage_l2": {
+        "name": "Voltage L2"
+      },
+      "voltage_l3": {
+        "name": "Voltage L3"
+      },
+      "wifi_rssi": {
+        "name": "Wi-Fi signal"
+      }
+    }
+  }
+}
